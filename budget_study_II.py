@@ -153,7 +153,7 @@ fill_between(BUDGETS, jnp.array(mlblue_mean) - jnp.array(mlblue_conf), jnp.array
 PIL_COLORS = cm.Greens(jnp.linspace(0.4, 0.9, len(PIL_SPLITS)))
 for s, c in zip(PIL_SPLITS, PIL_COLORS):
     plot(BUDGETS, pil_mean[s], color = c, linestyle = 'dotted', marker = 'o', markersize = 3, label = f"MLBLUE ({int(100*s)}% pilot)")
-
+ylim(0, 0.08)
 ylabel("$|\\alpha^\\top \\hat \\mu - \\alpha^\\top \\mu|$")
 xlabel("Budget $B$")
 legend(fontsize = 6)
